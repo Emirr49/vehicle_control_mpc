@@ -55,8 +55,7 @@ MPC_Gains.Np = Np;
 MPC_Gains.Nc = Nc;
 MPC_Gains.T_mpc = T_mpc;
 
-Ctrl_Sel = 1; % 1-4
-
-acceleration = 0; % needs to be defined for from workspace block. init as 0
+% Ctrl_Sel = 1; % 1-4
+% acceleration = 0; % needs to be defined for from workspace block. init as 0
 
 disp('Project parameters loaded successfully!');

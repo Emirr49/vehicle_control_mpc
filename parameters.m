@@ -61,7 +61,7 @@ acceleration.signals.values = [0; 0];
 acceleration.signals.dimensions = 1;
 
 Ctrl_Sel = 1;
-ref_sel = 1; % 1: s curve
+ref_sel = 1; % 1: s curve, 2: straight line, 3: single lane change, 4: circular arc
 mod_sel = 1; % 1: controller development mode (constant block inputs), 2: test mode (from workspace block inputs)
 
 

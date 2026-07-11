@@ -35,20 +35,23 @@ controllers = struct( ...
 results = struct();
 
 for k = 1:numel(controllers)
-    Ctrl_Sel = controllers(k).id; %#ok<NASGU> % consumed by Multiport Switch via base workspace
-
-    fprintf('Running simulation %d/%d: %s ...\n', k, numel(controllers), controllers(k).label);
-
-    try
-        tStart = tic;
-        out = sim(model);
-        execTime = toc(tStart);
-        results.(controllers(k).field) = extractLog(out, execTime, controllers(k).label);
-    catch ME
-        warning('run_evaluation:simFailed', ...
-            '%s: simulation failed to run - %s. Skipping this controller.', ...
-            controllers(k).label, ME.message);
-        results.(controllers(k).field) = extractLog([], NaN, controllers(k).label);
+    for j = 1:4
+        ref_slct = j
+        Ctrl_Sel = controllers(k).id; %#ok<NASGU> % consumed by Multiport Switch via base workspace
+    
+        fprintf('Running simulation %d/%d: %s ...\n', k, numel(controllers), controllers(k).label);
+    
+        try
+            tStart = tic;
+            out = sim(model);
+            execTime = toc(tStart);
+            results.(controllers(k).field) = extractLog(out, execTime, controllers(k).label);
+        catch ME
+            warning('run_evaluation:simFailed', ...
+                '%s: simulation failed to run - %s. Skipping this controller.', ...
+                controllers(k).label, ME.message);
+            results.(controllers(k).field) = extractLog([], NaN, controllers(k).label);
+        end
     end
 end
 

@@ -37,7 +37,7 @@ This will:
 
 ## Results
 
-![Controller comparison](evaluation_comparison.png)
+![Controller comparison](scripts/evaluation_comparison.png)
 
 - **Top:** the path each controller actually drove, against the reference (dashed).
 - **Middle:** how far off the path each controller drifted over time.

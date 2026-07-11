@@ -55,7 +55,14 @@ MPC_Gains.Np = Np;
 MPC_Gains.Nc = Nc;
 MPC_Gains.T_mpc = T_mpc;
 
-% Ctrl_Sel = 1; % 1-4
-% acceleration = 0; % needs to be defined for from workspace block. init as 0
+stopTime = 30;
+acceleration.time = [0; stopTime];
+acceleration.signals.values = [0; 0];
+acceleration.signals.dimensions = 1;
+
+Ctrl_Sel = 1;
+ref_sel = 1; % 1: s curve
+mod_sel = 1; % 1: controller development mode (constant block inputs), 2: test mode (from workspace block inputs)
+
 
 disp('Project parameters loaded successfully!');

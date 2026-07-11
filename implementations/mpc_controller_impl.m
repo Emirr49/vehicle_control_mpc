@@ -1,5 +1,5 @@
 function delta = mpc_controller_impl(e_y, e_psi, v, L, Q_mat, R_mat, Np, T_mpc, max_steer)
-    % No extrinsic declarations needed anymore!
+    % Np: Prediction horizon
     
     % 1. Define Continuous State-Space Matrices online based on current velocity
     A_c = [0, v;
